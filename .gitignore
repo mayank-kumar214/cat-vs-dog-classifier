@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Model files
+*.keras
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# Uploaded images
+static/*.jpg
+static/*.jpeg
+static/*.png
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

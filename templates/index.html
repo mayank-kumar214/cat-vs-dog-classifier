@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐾 Cat vs Dog Classifier</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Cat vs Dog</h1>
+    <h3>Upload an Image and we'll uncover the furry friend!</h3>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="startLoading()">
+      <div id="loadingBar"><div id="loadingProgress"></div></div>
+
+      <label class="drop-zone" id="dropZone">
+        <input type="file" name="file" required id="fileInput">
+        <div class="drop-zone-content" id="dropContent">
+          <div class="drop-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="drop-text">Drag & drop your image here</p>
+          <p class="drop-subtext">or click to browse · JPG, PNG, WEBP</p>
+        </div>
+        <div class="preview-container" id="previewContainer" style="display:none;">
+          <img id="previewImage" alt="Preview">
+          <button type="button" class="remove-preview" id="removeBtn" onclick="removePreview(event)">✕</button>
+        </div>
+      </label>
+
+      <button type="submit" class="predict-btn" id="predictBtn">
+        <span class="btn-content">🔍 Predict Now</span>
+      </button>
+
+      <div id="spinner"><div class="loader"></div></div>
+    </form>
+
+    {% if prediction %}
+    <div class="result" id="resultContainer">
+      <h2>{{ prediction }}</h2>
+      <img src="{{ image_path }}" alt="Uploaded Image">
+      <br>
+      <button type="button" class="reset-btn" onclick="resetApp()">🔄 Clear</button>
+    </div>
+    {% endif %}
+  </main>
+
+  <script src="static/script.js"></script>
+</body>
+</html>
